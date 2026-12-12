@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Freshly made burgers and refreshing drinks at Krabby Burger.">
+  <title>KRABBY BURGER | Freshly Made</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="logo">KRABBY<span>BURGER.</span></a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a><a href="#about">Our Story</a><a href="#menu">Menu</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="account-link" id="accountButton" onclick="openAccountModal()">LOG IN</button>
+        <a href="#menu" class="order-link">ORDER NOW ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <p class="eyebrow">GOOD FOOD. NO SHORTCUTS.</p>
+        <h1>HUNGRY?<br><span>WE GOT YOU.</span></h1>
+        <p class="description">Fresh ingredients, juicy patties, and flavors worth coming back for. This is burger happiness.</p>
+        <a href="#menu" class="primary-btn">EXPLORE OUR MENU ↗</a>
+        <div class="hero-note"><span>01 — FRESHLY PREPARED</span><span>02 — MADE WITH LOVE</span></div>
+      </div>
+      <div class="hero-visual">
+        <img src="images/cheeseburger.jpg" alt="Fresh double cheeseburger">
+        <div class="image-label"><span>THE SIGNATURE</span><strong>BURGER NO. 01</strong></div>
+      </div>
+    </section>
+
+    <div class="marquee"><p>FRESHLY MADE | BIG FLAVORS | GOOD TIMES | FRESHLY MADE | BIG FLAVORS |</p></div>
+
+    <section class="about" id="about">
+      <div class="about-number">01 / ABOUT US</div>
+      <div class="about-content">
+        <h2>Not just another<br>burger place.</h2>
+        <p>At Krabby Burger, we believe good food brings people together. Every burger is made to satisfy your cravings with delicious ingredients and unforgettable flavors.</p>
+        <a href="#menu" class="text-link">GET TO KNOW OUR MENU →</a>
+      </div>
+      <div class="about-image"><img src="images/doublebeefburger.jpg" alt="Freshly prepared burger"></div>
+    </section>
+
+    <section class="menu" id="menu">
+      <div class="menu-top">
+        <div><p class="eyebrow">MADE FOR YOUR CRAVINGS</p><h2>THE MENU<span>.</span></h2></div>
+        <p>Simple ingredients.<br>Extraordinary taste.</p>
+      </div>
+      <div class="menu-filters" aria-label="Menu categories">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="burger">Burgers</button>
+        <button class="filter-btn" data-filter="drink">Beverages</button>
+        <button class="filter-btn" data-filter="side">Side Dishes</button>
+      </div>
+      <div class="menu-container" id="menuContainer">
+        <article class="food-item" data-id="classic" data-category="burger" data-name="Classic Cheeseburger" data-price="99">
+          <div class="food-photo"><img src="images/cheeseburger.jpg" alt="Classic Cheeseburger" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">01 / BURGER</span><h3>Classic Cheeseburger</h3><p>Beef patty, cheese, lettuce and special sauce.</p></div><div class="food-price"><strong>₱99.00</strong><button aria-label="Add Classic Cheeseburger to cart" onclick="addToCart('classic')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="double" data-category="burger" data-name="Double Beef Burger" data-price="145">
+          <div class="food-photo"><img src="images/doublebeefburger.jpg" alt="Double Beef Burger" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">02 / BURGER</span><h3>Double Beef Burger</h3><p>Two juicy beef patties with melted cheese.</p></div><div class="food-price"><strong>₱145.00</strong><button aria-label="Add Double Beef Burger to cart" onclick="addToCart('double')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="chicken" data-category="burger" data-name="Crispy Chicken Burger" data-price="120">
+          <div class="food-photo"><img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=700&q=85" alt="Crispy Chicken Burger" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">03 / BURGER</span><h3>Crispy Chicken Burger</h3><p>Crispy chicken, fresh lettuce and creamy sauce.</p></div><div class="food-price"><strong>₱120.00</strong><button aria-label="Add Crispy Chicken Burger to cart" onclick="addToCart('chicken')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="bacon" data-category="burger" data-name="Bacon Cheeseburger" data-price="159">
+          <div class="food-photo"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=700&q=85" alt="Bacon Cheeseburger" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">04 / BURGER</span><h3>Bacon Cheeseburger</h3><p>Beef, crispy bacon and melted cheese.</p></div><div class="food-price"><strong>₱159.00</strong><button aria-label="Add Bacon Cheeseburger to cart" onclick="addToCart('bacon')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="coke" data-category="drink" data-name="Coca-Cola" data-price="35">
+          <div class="food-photo"><img src="images/coca-cola.jpg" alt="Coca-Cola" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">05 / DRINK</span><h3>Coca-Cola</h3><p>Classic, ice-cold cola.</p></div><div class="food-price"><strong>₱35.00</strong><button aria-label="Add Coca-Cola to cart" onclick="addToCart('coke')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="sprite" data-category="drink" data-name="Sprite" data-price="35">
+          <div class="food-photo"><img src="images/sprite.jpg" alt="Sprite" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">06 / DRINK</span><h3>Sprite</h3><p>Crisp lemon-lime soda.</p></div><div class="food-price"><strong>₱35.00</strong><button aria-label="Add Sprite to cart" onclick="addToCart('sprite')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="fanta" data-category="drink" data-name="Fanta Orange" data-price="35">
+          <div class="food-photo"><img src="images/fanta.jpg" alt="Fanta Orange" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">07 / DRINK</span><h3>Fanta Orange</h3><p>Bright and refreshing orange soda.</p></div><div class="food-price"><strong>₱35.00</strong><button aria-label="Add Fanta Orange to cart" onclick="addToCart('fanta')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="fries-original" data-category="side" data-name="Classic Salted Fries" data-price="49">
+          <div class="food-photo"><img src="images/fries-original.jpg" alt="Classic Salted Fries" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">08 / SIDE</span><h3>Classic Salted Fries</h3><p>Golden, crispy fries with a light touch of salt.</p></div><div class="food-price"><strong>₱49.00</strong><button aria-label="Add Classic Salted Fries to cart" onclick="addToCart('fries-original')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="fries-cheese" data-category="side" data-name="Cheese Fries" data-price="59">
+          <div class="food-photo"><img src="images/fries-cheese.jpg" alt="Cheese Fries" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">09 / SIDE</span><h3>Cheese Fries</h3><p>Crispy fries coated with savory cheese flavor.</p></div><div class="food-price"><strong>₱59.00</strong><button aria-label="Add Cheese Fries to cart" onclick="addToCart('fries-cheese')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="fries-bbq" data-category="side" data-name="BBQ Fries" data-price="70">
+          <div class="food-photo"><img src="images/fries-bbq.jpg" alt="BBQ Fries" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">10 / SIDE</span><h3>BBQ Fries</h3><p>Golden fries with a smoky barbecue seasoning.</p></div><div class="food-price"><strong>₱70.00</strong><button aria-label="Add BBQ Fries to cart" onclick="addToCart('fries-bbq')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="fries-sour-cream" data-category="side" data-name="Sour Cream Fries" data-price="75">
+          <div class="food-photo"><img src="images/sourcream.jpg" alt="Sour Cream Fries" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">11 / SIDE</span><h3>Sour Cream Fries</h3><p>Crispy fries with a creamy, tangy seasoning.</p></div><div class="food-price"><strong>₱75.00</strong><button aria-label="Add Sour Cream Fries to cart" onclick="addToCart('fries-sour-cream')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="onion-rings" data-category="side" data-name="Onion Rings" data-price="79">
+          <div class="food-photo"><img src="images/onion-rings.jpg" alt="Onion Rings" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">12 / SIDE</span><h3>Onion Rings</h3><p>Sweet onion slices in a crisp golden coating.</p></div><div class="food-price"><strong>₱79.00</strong><button aria-label="Add Onion Rings to cart" onclick="addToCart('onion-rings')">+</button></div></div>
+        </article>
+        <article class="food-item" data-id="waffle-fries" data-category="side" data-name="Waffle Fries" data-price="87">
+          <div class="food-photo"><img src="images/waffle-fries.jpg" alt="Waffle Fries" loading="lazy"></div>
+          <div class="food-info"><div><span class="food-number">13 / SIDE</span><h3>Waffle Fries</h3><p>Crisscross-cut fries with a crunchy bite.</p></div><div class="food-price"><strong>₱87.00</strong><button aria-label="Add Waffle Fries to cart" onclick="addToCart('waffle-fries')">+</button></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="why-us">
+      <p class="eyebrow">THE KRABBY PROMISE</p>
+      <h2>GOOD FOOD. GOOD MOOD.</h2>
+      <div class="promise-grid">
+        <article><span>01</span><h3>Freshly Prepared</h3><p>Made fresh when you place your order.</p></article>
+        <article><span>02</span><h3>Big Flavor</h3><p>Simple ingredients with satisfying flavor.</p></article>
+        <article><span>03</span><h3>Easy Ordering</h3><p>Choose your favorites and place your order in a few steps.</p></article>
+      </div>
+    </section>
+
+    <section class="cart-section" id="cart">
+      <div class="cart-heading"><p class="eyebrow">YOUR SELECTION</p><h2>YOUR ORDER<span>.</span></h2></div>
+      <div id="cartItems"><p class="empty-cart">Your order is currently empty.</p></div>
+      <div class="cart-bottom"><h3>TOTAL <span>₱<span id="total">0.00</span></span></h3><button class="checkout-btn" onclick="checkout()">PROCEED TO CHECKOUT ↗</button></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <p class="eyebrow">GOOD FOOD IS CALLING</p><h2>LET'S MAKE<br>SOMEONE'S DAY.</h2>
+      <a href="#menu">GRAB YOUR FAVORITE BURGER ↗</a>
+      <p class="contact-note">Questions about an order? Email us at hello@krabbyburger.example</p>
+    </section>
+  </main>
+
+  <footer><a href="#home" class="logo">KRABBY<span>BURGER.</span></a><p>Freshly made. Always satisfying.</p><p>© 2026 KRABBY BURGER. ALL RIGHTS RESERVED.</p></footer>
+
+  <!-- Login and registration dialog -->
+  <div class="modal" id="accountModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal('accountModal')" aria-label="Close">×</button>
+      <p class="eyebrow">WELCOME TO KRABBY BURGER</p><h2 id="accountTitle">LOGIN</h2>
+      <p class="modal-intro" id="accountIntro">Log in to continue with your order.</p>
+      <form id="accountForm">
+        <label id="nameField" class="hidden">Full name<input id="accountName" type="text" autocomplete="name"></label>
+        <label>Email address<input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+        <label>Password<input id="accountPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters"></label>
+        <p class="form-error" id="accountError" role="alert"></p>
+        <button class="primary-btn form-submit" type="submit" id="accountSubmit">LOG IN</button>
+      </form>
+      <p class="switch-mode" id="switchModeText">Don't have an account? <button type="button" onclick="setAccountMode('register')">Register here</button></p>
+      <p class="demo-note">Student project demo: account details are stored only in this browser. Do not use a real password.</p>
+    </div>
+  </div>
+
+  <!-- Checkout dialog -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" onclick="closeModal('checkoutModal')" aria-label="Close">×</button>
+      <p class="eyebrow">ALMOST THERE</p><h2>DELIVERY DETAILS</h2>
+      <p class="modal-intro">Please provide your information to complete this demo order.</p>
+      <form id="checkoutForm">
+        <label>Full name<input id="customerName" type="text" required autocomplete="name" placeholder="Your full name"></label>
+        <label>Mobile number<input id="customerPhone" type="tel" required pattern="09[0-9]{9}" maxlength="11" placeholder="09XXXXXXXXX"></label>
+        <label>Delivery address<textarea id="customerAddress" required rows="3" placeholder="House/Unit, Street, Barangay, City/Municipality"></textarea></label>
+        <label>Payment method<select id="paymentMethod" required><option value="">Select a payment method</option><option value="Cash on Delivery">Cash on Delivery (COD)</option><option value="GCash">GCash</option><option value="Maya">Maya</option></select></label>
+        <div class="payment-hint" id="paymentHint">Choose how you would like to pay.</div>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+        <p class="form-error" id="checkoutError" role="alert"></p>
+        <button class="primary-btn form-submit" type="submit">PLACE DEMO ORDER ↗</button>
+      </form>
+      <p class="demo-note">GCash and Maya are selectable demo options only. No real payment is collected.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="java.js"></script>
+</body>
+</html>
